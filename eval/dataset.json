@@ -1,0 +1,122 @@
+[
+  {
+    "id": 0,
+    "question": "What are the six control bits (flags) in the TCP segment header?",
+    "reference_answer": "The six control bits in the TCP header are: URG (Urgent Pointer field significant), ACK (Acknowledgment field significant), PSH (Push Function), RST (Reset the connection), SYN (Synchronize sequence numbers), and FIN (No more data from sender).",
+    "expected_source": "rfc793.txt"
+  },
+  {
+    "id": 1,
+    "question": "How does TCP's three-way handshake establish a connection?",
+    "reference_answer": "TCP establishes a connection via a three-way handshake: the initiating host sends a SYN segment with an initial sequence number, the responding host replies with a SYN-ACK segment acknowledging the first sequence number and providing its own initial sequence number, and the initiating host sends an ACK acknowledging the responder's sequence number. After this exchange the connection is established and data transfer can begin.",
+    "expected_source": "rfc793.txt"
+  },
+  {
+    "id": 2,
+    "question": "What is the purpose of the TCP sliding window mechanism?",
+    "reference_answer": "The TCP sliding window provides flow control by allowing the receiver to advertise how much buffer space it has available. The sender may transmit data up to the window size without waiting for an acknowledgment. As the receiver processes data and frees buffer space it sends ACKs with updated window sizes allowing the sender to transmit more data.",
+    "expected_source": "rfc793.txt"
+  },
+  {
+    "id": 3,
+    "question": "How does TCP handle segment retransmission when an acknowledgment is not received?",
+    "reference_answer": "TCP uses a retransmission timeout based on a running average of measured round-trip times. When a segment is sent a retransmission timer is started. If an acknowledgment is not received before the timer expires the segment is retransmitted. TCP maintains a send buffer so that unacknowledged segments can be retransmitted.",
+    "expected_source": "rfc793.txt"
+  },
+  {
+    "id": 4,
+    "question": "What is the Maximum Segment Size TCP option and when is it negotiated?",
+    "reference_answer": "The Maximum Segment Size option announces the largest segment a TCP endpoint is willing to receive. It is sent only in the SYN segment during connection establishment. If this option is not received a default MSS of 536 bytes is assumed. The value specifies the maximum data payload size and does not include the TCP or IP headers.",
+    "expected_source": "rfc793.txt"
+  },
+  {
+    "id": 5,
+    "question": "What is the maximum total length of an IP datagram?",
+    "reference_answer": "The maximum length of an IP datagram is 65535 octets. This is constrained by the 16-bit Total Length field in the IP header which counts both the header and the data. All hosts must be prepared to accept datagrams of up to 576 octets.",
+    "expected_source": "rfc791.txt"
+  },
+  {
+    "id": 6,
+    "question": "How does IP fragmentation work and how does the destination reassemble fragments?",
+    "reference_answer": "When a datagram is too large to pass through a network a gateway may fragment it into smaller pieces. Each fragment carries the same Identification value from the original datagram. The Fragment Offset field indicates the position of the fragment's data within the original datagram measured in 8-octet units. The More Fragments flag is set on all fragments except the last. The destination host uses the identification offset and flags to reassemble fragments into the original datagram.",
+    "expected_source": "rfc791.txt"
+  },
+  {
+    "id": 7,
+    "question": "What is the purpose of the Time to Live field in the IP header?",
+    "reference_answer": "The Time to Live field limits the lifetime of a datagram in the internet. It is set by the sender and decremented by at least one at each router that processes the datagram. When the TTL reaches zero the datagram is discarded and an ICMP Time Exceeded message is sent back to the source. This mechanism prevents datagrams from circulating indefinitely due to routing loops.",
+    "expected_source": "rfc791.txt"
+  },
+  {
+    "id": 8,
+    "question": "What are the IP Type of Service precedence levels defined in RFC 791?",
+    "reference_answer": "The IP Type of Service field defines eight precedence levels from lowest to highest: Routine, Priority, Immediate, Flash, Flash Override, CRITIC/ECP, Internetwork Control, and Network Control. Higher precedence datagrams are treated with greater importance relative to lower precedence datagrams when the network is congested.",
+    "expected_source": "rfc791.txt"
+  },
+  {
+    "id": 9,
+    "question": "What does the IP Don't Fragment flag do and when would a host set it?",
+    "reference_answer": "The Don't Fragment flag in the IP header instructs routers not to fragment the datagram. If a router must fragment the datagram to forward it but the DF flag is set the router instead discards the datagram and sends an ICMP error back to the source. A host sets this flag when it needs datagrams to arrive intact such as during path MTU discovery.",
+    "expected_source": "rfc791.txt"
+  },
+  {
+    "id": 10,
+    "question": "What are the five OSPF packet types?",
+    "reference_answer": "OSPF defines five packet types: Hello packets used for neighbor discovery and maintaining adjacencies, Database Description packets used to describe the contents of the link-state database, Link State Request packets used to request specific LSAs, Link State Update packets used to transmit LSAs, and Link State Acknowledgment packets used to acknowledge receipt of LSAs.",
+    "expected_source": "rfc2328.txt"
+  },
+  {
+    "id": 11,
+    "question": "How does OSPF elect a Designated Router on a broadcast network?",
+    "reference_answer": "On broadcast and NBMA networks OSPF elects a Designated Router and Backup Designated Router to reduce routing protocol traffic. The election is based on the Router Priority field in Hello packets. The router with the highest priority becomes the Designated Router with ties broken by the highest Router ID. A router with priority zero is ineligible to become Designated Router.",
+    "expected_source": "rfc2328.txt"
+  },
+  {
+    "id": 12,
+    "question": "What is the purpose of OSPF areas and how do they reduce routing overhead?",
+    "reference_answer": "OSPF areas partition the network into smaller sections to limit the scope of link-state flooding and reduce the size of each router's link-state database. Routers within an area maintain a complete topology only for that area. Inter-area routing is handled through Area Border Routers which summarize routing information between areas. The backbone area zero connects all other areas.",
+    "expected_source": "rfc2328.txt"
+  },
+  {
+    "id": 13,
+    "question": "How does OSPF ensure reliable delivery of Link State Advertisements during flooding?",
+    "reference_answer": "OSPF ensures reliable flooding through explicit acknowledgment. When a router receives an LSA it retransmits it on all other interfaces and waits for acknowledgment from each neighbor. If no acknowledgment is received within the retransmission interval the LSA is retransmitted. Each LSA is identified by its LS type link-state ID and advertising router so duplicates can be detected and discarded.",
+    "expected_source": "rfc2328.txt"
+  },
+  {
+    "id": 14,
+    "question": "What information does an OSPF Hello packet contain?",
+    "reference_answer": "An OSPF Hello packet contains the Router ID of the sender, the Area ID, the HelloInterval and RouterDeadInterval timer values, the Router Priority, the Designated Router and Backup Designated Router IP addresses, authentication information, and a list of neighbors from which Hello packets have recently been received. Hello packets are used for neighbor discovery, adjacency establishment, and failure detection.",
+    "expected_source": "rfc2328.txt"
+  },
+  {
+    "id": 15,
+    "question": "What are the four BGP message types?",
+    "reference_answer": "BGP defines four message types: OPEN used to open a BGP session and negotiate session parameters, UPDATE used to advertise new routes or withdraw previously advertised routes, NOTIFICATION sent when an error is detected which causes the session to close, and KEEPALIVE used to confirm the session is still active when no UPDATE messages need to be sent.",
+    "expected_source": "rfc4271.txt"
+  },
+  {
+    "id": 16,
+    "question": "How does BGP establish a session between two peers?",
+    "reference_answer": "BGP uses TCP as its transport protocol. After a TCP connection is established both peers exchange OPEN messages containing their BGP version, AS number, Hold Time, and BGP Identifier. If the parameters are mutually acceptable each peer responds with a KEEPALIVE message. Once both KEEPALIVE messages have been exchanged the session enters the Established state and UPDATE messages can be exchanged.",
+    "expected_source": "rfc4271.txt"
+  },
+  {
+    "id": 17,
+    "question": "What is the purpose of the AS_PATH attribute in BGP and how is it used for loop prevention?",
+    "reference_answer": "The AS_PATH attribute records the sequence of Autonomous Systems that a route advertisement has traversed. When a BGP speaker advertises a route to an external peer it prepends its own AS number to the AS_PATH. If a BGP speaker receives an UPDATE whose AS_PATH contains its own AS number it discards the route as a loop. AS_PATH length is also used as a route selection criterion with shorter paths preferred.",
+    "expected_source": "rfc4271.txt"
+  },
+  {
+    "id": 18,
+    "question": "How does BGP withdraw a previously advertised route?",
+    "reference_answer": "BGP withdraws routes by including the IP address prefix in the Withdrawn Routes field of an UPDATE message. When a BGP speaker receives a withdrawal it removes the route from its BGP routing table. The speaker may then need to withdraw the route from its own peers in turn. An UPDATE message may contain both new route advertisements and route withdrawals simultaneously.",
+    "expected_source": "rfc4271.txt"
+  },
+  {
+    "id": 19,
+    "question": "What is the NEXT_HOP attribute in BGP and what rules govern how it is set?",
+    "reference_answer": "The NEXT_HOP attribute specifies the IP address of the router to use as the next hop to reach the destinations in the UPDATE message. For eBGP sessions the NEXT_HOP is set to the IP address of the advertising BGP speaker. For iBGP sessions the NEXT_HOP is typically preserved from the original eBGP advertisement. A BGP speaker must set NEXT_HOP to itself when advertising to an external peer if the current next hop is not accessible from that peer's network.",
+    "expected_source": "rfc4271.txt"
+  }
+]
